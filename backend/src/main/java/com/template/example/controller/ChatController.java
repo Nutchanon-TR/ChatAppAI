@@ -16,12 +16,9 @@ import java.util.List;
 @RestController
 @RequestMapping("${api.base-url}/chat")
 @RequiredArgsConstructor
-@CrossOrigin(origins = "*") // Allow frontend to call the APIs
 public class ChatController {
 
     private final ChatService chatService;
-
-    // --- REST APIs (for fetching history) ---
 
     @GetMapping("/users/{userId}/rooms")
     public ResponseEntity<List<RoomDto>> getUserRooms(@PathVariable Long userId) {
