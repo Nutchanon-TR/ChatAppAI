@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: template-example
+  datasource:
+    url: jdbc:sqlserver://localhost:1433;databaseName=template_db;trustServerCertificate=true;
+    username: sa
+    password: YourPassword123#
+    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+api:
+  base-url: /api/v1
