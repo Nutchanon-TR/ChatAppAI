@@ -5,27 +5,26 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.NoArgsConstructor;
 import lombok.AllArgsConstructor;
+import java.time.LocalDateTime;
 
 @Entity
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@Table(name = "example_users")
-public class ExampleUser {
+@Table(name = "rooms")
+public class Room {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false, unique = true)
-    private String username;
+    @Column(length = 100)
+    private String name;
 
-    @Column(nullable = false)
-    private String password;
+    @Column(name = "is_group")
+    private Boolean isGroup = false;
 
-    @Column(unique = true)
-    private String email;
-
-    private String role;
+    @Column(name = "created_at", insertable = false, updatable = false)
+    private LocalDateTime createdAt;
 }
